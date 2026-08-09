@@ -6,26 +6,26 @@ Built on the M-Pesa rails riders already use.
 
 ---
 
-### 30-Day Instaward Objective
+### Vision
 
-At the end of 30 days, a small group of boda riders will be able to receive real M-Pesa fares that automatically sweep a percentage into a live USD vault, with basic KYC onboarding and a simple dashboard showing their earnings and savings balance — proving the core “invisible” savings loop works.
+Turn daily rides into automatic dollar savings and a portable credit identity — with zero behaviour change for riders.
 
 ---
 
-### Deliverables (30-Day Scope)
+### What We’re Building
 
 1. **M-Pesa Daraja + USD Settlement + KYC-lite**  
-   Live C2B/STK Push collection, non-custodial/anchor USD settlement rails, and basic rider onboarding.
+   Live C2B/STK Push collection, non-custodial/anchor USD settlement rails, and simple rider onboarding.
 
 2. **Auto-Sweep Engine + Rider Dashboard**  
    Configurable % auto-sweep from fares → USD vault + simple web/SMS/USSD dashboard showing earnings, vault balance and activity.
 
-3. **Live Pilot (10–20 riders)**  
-   Real fares flowing through the full loop with transaction logs and rider feedback.
+3. **Live Pilot & Credit Foundation**  
+   Real fares flowing through the full loop, building the foundation for portable credit scores.
 
 ---
 
-### Tech Stack (planned)
+### Tech Stack
 - Safaricom Daraja API
 - Stellar (for USD settlement)
 - Node.js / Python backend
@@ -34,7 +34,7 @@ At the end of 30 days, a small group of boda riders will be able to receive real
 ---
 
 ### Status
-🚧 In progress — 30-day Instaward pilot
+🚧 Actively building
 
 Nairobi, Kenya  
 [pikipesa.com](https://www.pikipesa.com)
