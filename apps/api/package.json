@@ -1,0 +1,30 @@
+{
+  "name": "@pikipesa/api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "tsx src/db/seed.ts",
+    "test": "NODE_ENV=test STELLAR_MODE=simulated DARAJA_MODE=sandbox_simulator DATABASE_URL='file:./pikipesa.test.db' tsx --test src/api.test.ts",
+    "test:testnet": "NODE_ENV=test STELLAR_MODE=testnet DARAJA_MODE=sandbox_simulator DATABASE_URL='file:./pikipesa.db' tsx --test src/stellar-testnet.test.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.1",
+    "@pikipesa/shared": "1.0.0",
+    "@prisma/client": "^5.22.0",
+    "@stellar/stellar-sdk": "^13.1.0",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "prisma": "^5.22.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

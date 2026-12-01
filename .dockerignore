@@ -1,0 +1,12 @@
+node_modules
+.git
+.env
+.env.*
+*.db
+*.db-journal
+*.sqlite
+*.zip
+apps/mobile
+design_handoff_pikipesa_rebrand
+dist
+.DS_Store

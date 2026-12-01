@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: pikipesa-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_URL
+        value: file:./pikipesa.db
+      - key: FX_RATE_KES_PER_USD
+        value: "129.5"
+      - key: STELLAR_MODE
+        value: testnet
+      - key: STELLAR_HORIZON_URL
+        value: https://horizon-testnet.stellar.org
+      - key: STELLAR_USD_ASSET_CODE
+        value: USD
+      - key: DARAJA_MODE
+        value: daraja_sandbox
+      - key: DARAJA_SHORTCODE
+        value: "174379"
+      - key: DARAJA_C2B_SHORTCODE
+        value: "600984"
+      - key: DARAJA_CONSUMER_KEY
+        sync: false
+      - key: DARAJA_CONSUMER_SECRET
+        sync: false
+      - key: DARAJA_PASSKEY
+        sync: false
+      - key: DARAJA_CALLBACK_BASE_URL
+        sync: false
+      - key: AT_MODE
+        value: live
+      - key: AT_USERNAME
+        value: sandbox
+      - key: AT_API_KEY
+        sync: false
+      - key: AT_SENDER_ID
+        value: PikiPesa

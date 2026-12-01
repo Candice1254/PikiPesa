@@ -1,0 +1,29 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/BespokeSerif-Bold.ttf",
+      "sha1": "b28a1f261b5373bcd64efadfbaca8c0345d3cda5"
+    },
+    {
+      "path": "assets/fonts/BespokeSerif-Italic.ttf",
+      "sha1": "888c4519598358e582c02bb4c2d3ec0f6de9aeea"
+    },
+    {
+      "path": "assets/fonts/BespokeSerif-Medium.ttf",
+      "sha1": "a609843b8fa85e1fa595abc4f11c787b5b752f77"
+    },
+    {
+      "path": "assets/fonts/BespokeSerif-Regular.ttf",
+      "sha1": "6ae0daebc248e33db2c0ed049a97fb67f6e58858"
+    },
+    {
+      "path": "assets/fonts/ClashGrotesk-Semibold.ttf",
+      "sha1": "5a48c7c93635a3bdb8314c07047a49f61398ce23"
+    },
+    {
+      "path": "assets/fonts/Tanker-Regular.ttf",
+      "sha1": "2e5602d7314ec61380d79b026d14c97120489afa"
+    }
+  ]
+}

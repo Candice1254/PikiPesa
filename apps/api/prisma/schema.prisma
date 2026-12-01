@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Stage {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  location    String   @default("Nairobi")
+  chairperson String?
+  createdAt   DateTime @default(now())
+  riders      Rider[]
+}
+
+model Rider {
+  id               String            @id @default(cuid())
+  fullName         String
+  phoneNumber      String            @unique
+  nationalIdHash   String
+  nationalIdMasked String
+  bikePlate        String
+  mpesaTillRef     String            @unique
+  kycStatus        String            @default("BASIC") // BASIC | VERIFIED
+  stellarPublicKey String            @unique
+  vaultFunded      Boolean           @default(false)
+  trustlineActive  Boolean           @default(false)
+  stageId          String
+  stage            Stage             @relation(fields: [stageId], references: [id])
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  sweepRule        AutoSweepRule?
+  fares            FareTransaction[]
+  settlements      VaultSettlement[]
+  notifications    NotificationLog[]
+}
+
+model AutoSweepRule {
+  id         String   @id @default(cuid())
+  riderId    String   @unique
+  rider      Rider    @relation(fields: [riderId], references: [id], onDelete: Cascade)
+  percentage Float    @default(10)
+  minFareKes Float    @default(50)
+  enabled    Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+}
+
+model FareTransaction {
+  id                 String           @id @default(cuid())
+  riderId            String
+  rider              Rider            @relation(fields: [riderId], references: [id], onDelete: Cascade)
+  channel            String           // C2B | STK_PUSH | SIMULATED_C2B
+  mpesaReceiptNumber String           @unique
+  checkoutRequestId  String?          @unique
+  payerPhone         String
+  amountKes          Float
+  status             String           @default("PENDING") // PENDING | CONFIRMED | FAILED
+  description        String?
+  rawPayload         String?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  settlement         VaultSettlement?
+}
+
+model VaultSettlement {
+  id                 String          @id @default(cuid())
+  fareId             String          @unique
+  fare               FareTransaction @relation(fields: [fareId], references: [id], onDelete: Cascade)
+  riderId            String
+  rider              Rider           @relation(fields: [riderId], references: [id], onDelete: Cascade)
+  sweepPercentage    Float
+  sweptKes           Float
+  fxRateKesPerUsd    Float
+  usdAmount          Float
+  assetCode          String          @default("USD")
+  assetIssuer        String?
+  stellarTxHash      String?
+  stellarClaimableId String?
+  status             String          @default("PENDING") // PENDING | SETTLED | CLAIMABLE | FAILED
+  retryCount         Int             @default(0)
+  errorMessage       String?
+  settledAt          DateTime?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+}
+
+model NotificationLog {
+  id        String   @id @default(cuid())
+  riderId   String?
+  rider     Rider?   @relation(fields: [riderId], references: [id], onDelete: SetNull)
+  channel   String   // SMS | USSD
+  recipient String
+  message   String
+  status    String   @default("SENT") // SENT | SIMULATED | FAILED
+  createdAt DateTime @default(now())
+}
+
+model SystemConfig {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

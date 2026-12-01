@@ -1,0 +1,20 @@
+{
+  "name": "pikipesa-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@pikipesa/api run dev",
+    "build:shared": "npm --workspace=@pikipesa/shared run build",
+    "build:api": "npm --workspace=@pikipesa/api run build",
+    "test:api": "npm --workspace=@pikipesa/api run test",
+    "db:push": "npm --workspace=@pikipesa/api run db:push",
+    "db:seed": "npm --workspace=@pikipesa/api run db:seed",
+    "mobile:start": "npm --prefix apps/mobile run start",
+    "mobile:android": "npm --prefix apps/mobile run android",
+    "mobile:ios": "npm --prefix apps/mobile run ios"
+  }
+}
