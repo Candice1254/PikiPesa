@@ -455,7 +455,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   actionGlyph: { fontSize: 18, fontWeight: '600', color: colors.ink },
-  actionLabel: { fontFamily: fonts.display, fontSize: 14, lineHeight: 15, color: colors.ink },
+  actionLabel: { fontFamily: fonts.display, fontSize: 14, lineHeight: 18, color: colors.ink },
   metricsRow: { flexDirection: 'row', gap: 12 },
   metricCard: { flex: 1, padding: 14 },
   metricVal: { ...type.metric, color: colors.ink, marginTop: 6 },
@@ -468,7 +468,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   goalName: { fontFamily: fonts.serifMedium, fontSize: 19, color: colors.ink, marginTop: 2 },
-  goalPct: { fontFamily: fonts.display, fontSize: 34, lineHeight: 34, color: colors.ink },
+  goalPct: { fontFamily: fonts.display, fontSize: 34, lineHeight: 44, color: colors.ink },
   goalTrack: {
     height: 12,
     borderRadius: radius.pill,

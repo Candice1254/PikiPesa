@@ -531,8 +531,8 @@ const styles = StyleSheet.create({
   },
   welcomeHead: {
     fontFamily: fonts.display,
-    fontSize: 58,
-    lineHeight: 53,
+    fontSize: 52,
+    lineHeight: 64,
     color: colors.ink,
   },
   photoSlot: {

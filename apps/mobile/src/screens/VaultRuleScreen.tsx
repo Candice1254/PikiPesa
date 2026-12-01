@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: fonts.display,
     fontSize: 22,
-    lineHeight: 23,
+    lineHeight: 29,
     color: colors.accent,
   },
   protBody: {

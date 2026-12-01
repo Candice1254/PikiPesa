@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: fonts.display,
     fontSize: 38,
-    lineHeight: 40,
+    lineHeight: 49,
     color: colors.inkOnDark,
     textAlign: 'center',
     marginTop: 22,

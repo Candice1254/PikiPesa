@@ -520,6 +520,7 @@ const styles = StyleSheet.create({
   sheetTitle: {
     fontFamily: fonts.display,
     fontSize: 26,
+    lineHeight: 34,
     color: colors.ink,
   },
   closeCircle: {

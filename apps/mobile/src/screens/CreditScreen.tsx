@@ -129,8 +129,8 @@ const styles = StyleSheet.create({
   },
   scoreNum: {
     fontFamily: fonts.display,
-    fontSize: 104,
-    lineHeight: 102,
+    fontSize: 96,
+    lineHeight: 122,
     color: colors.ink,
     fontVariant: ['tabular-nums'],
   },
