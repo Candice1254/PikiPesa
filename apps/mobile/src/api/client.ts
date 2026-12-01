@@ -1,4 +1,3 @@
-import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type {
   NotificationItem,
@@ -9,8 +8,7 @@ import type {
 
 const API_URL_STORAGE_KEY = 'pikipesa_api_base_url';
 
-export const DEFAULT_API_URL =
-  Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://192.168.100.38:4000';
+export const DEFAULT_API_URL = 'https://pikipesa-api.onrender.com';
 
 let currentApiUrl = DEFAULT_API_URL;
 
