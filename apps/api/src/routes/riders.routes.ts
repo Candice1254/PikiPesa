@@ -137,9 +137,17 @@ export async function riderRoutes(app: FastifyInstance) {
     }
 
     const cleanPlate = data.bikePlate.trim().toUpperCase().replace(/\s+/g, '');
-    const mpesaTillRef = (
+    const baseTillRef = (
       data.mpesaTillRef?.trim().toUpperCase() || `PKP-${cleanPlate.slice(-5)}`
     ).replace(/[^A-Z0-9-]/g, '');
+
+    // Guarantee a unique mpesaTillRef even if two riders share a bike plate
+    let mpesaTillRef = baseTillRef;
+    let suffixNum = 2;
+    while (await prisma.rider.findUnique({ where: { mpesaTillRef } })) {
+      mpesaTillRef = `${baseTillRef}${suffixNum}`;
+      suffixNum++;
+    }
 
     const stage = await prisma.stage.upsert({
       where: { name: data.stageName.trim() },
